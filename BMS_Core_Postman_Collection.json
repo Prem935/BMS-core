@@ -1,0 +1,111 @@
+{
+  "info": {
+    "name": "BMS Core API Demo Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "12345678"
+  },
+  "item": [
+    {
+      "name": "Register Customer - John Doe",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"John Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"password\": \"password123\",\n  \"contact\": \"1234567890\",\n  \"location\": {\n    \"addressLine1\": \"123 Main St\",\n    \"addressLine2\": \"Apt 4B\",\n    \"addressLine3\": \"\",\n    \"state\": \"California\",\n    \"city\": \"Los Angeles\",\n    \"zipCode\": 90001\n  },\n  \"userType\": \"CUSTOMER\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/users/user/register",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "users", "user", "register"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Register Customer - Jane Smith",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Jane Smith\",\n  \"email\": \"jane.smith@example.com\",\n  \"password\": \"password123\",\n  \"contact\": \"0987654321\",\n  \"location\": {\n    \"addressLine1\": \"456 Elm St\",\n    \"addressLine2\": \"\",\n    \"addressLine3\": \"\",\n    \"state\": \"New York\",\n    \"city\": \"New York\",\n    \"zipCode\": 10001\n  },\n  \"userType\": \"CUSTOMER\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/users/user/register",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "users", "user", "register"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Register Theater Owner - Bob Johnson",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Bob Johnson\",\n  \"email\": \"bob.johnson@example.com\",\n  \"password\": \"password123\",\n  \"contact\": \"1122334455\",\n  \"location\": {\n    \"addressLine1\": \"789 Oak St\",\n    \"addressLine2\": \"Suite 100\",\n    \"addressLine3\": \"\",\n    \"state\": \"Texas\",\n    \"city\": \"Austin\",\n    \"zipCode\": 73301\n  },\n  \"panCard\": \"ABCDE1234F\",\n  \"businessRegistrationId\": \"BR123456\",\n  \"gstNumber\": \"GST789012\",\n  \"userType\": \"THEATER_OWNER\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/users/user/register",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "users", "user", "register"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Register Theater Owner - Alice Brown",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Alice Brown\",\n  \"email\": \"alice.brown@example.com\",\n  \"password\": \"password123\",\n  \"contact\": \"5566778899\",\n  \"location\": {\n    \"addressLine1\": \"321 Pine St\",\n    \"addressLine2\": \"\",\n    \"addressLine3\": \"\",\n    \"state\": \"Florida\",\n    \"city\": \"Miami\",\n    \"zipCode\": 33101\n  },\n  \"panCard\": \"FGHIJ5678K\",\n  \"businessRegistrationId\": \"BR789012\",\n  \"gstNumber\": \"GST345678\",\n  \"userType\": \"THEATER_OWNER\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/users/user/register",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "users", "user", "register"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}

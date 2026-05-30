@@ -1,0 +1,904 @@
+{
+	"info": {
+		"_postman_id": "bms-core-api-collection",
+		"name": "BMS Core API",
+		"description": "Book My Show Core API - Complete collection with demo data creation scripts",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "User Management",
+			"item": [
+				{
+					"name": "Register Customer",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set(\"customer_id\", jsonData.id);",
+									"    pm.environment.set(\"customer_location_id\", jsonData.location.id);",
+									"    console.log(\"Customer created with ID: \" + jsonData.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// Generate random data for demo",
+									"pm.environment.set(\"random_email\", \"customer_\" + Math.floor(Math.random() * 10000) + \"@example.com\");",
+									"pm.environment.set(\"random_phone\", \"+91\" + Math.floor(Math.random() * 9000000000 + 1000000000));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fullName\": \"John Doe\",\n    \"password\": \"securePassword123\",\n    \"contactNumber\": \"{{random_phone}}\",\n    \"location\": {\n        \"addressLine1\": \"123 Main Street\",\n        \"addressLine2\": \"Apartment 4B\",\n        \"addressLine3\": \"Near Central Park\",\n        \"country\": \"India\",\n        \"state\": \"Maharashtra\",\n        \"city\": \"Mumbai\",\n        \"zipCode\": 400001,\n        \"lat\": 19,\n        \"log\": 72\n    },\n    \"userType\": \"CUSTOMER\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/users/user/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"user",
+								"register"
+							]
+						},
+						"description": "Register a new customer in the BMS system"
+					},
+					"response": []
+				},
+				{
+					"name": "Register Theatre Owner",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set(\"theatre_owner_id\", jsonData.id);",
+									"    pm.environment.set(\"theatre_owner_location_id\", jsonData.location.id);",
+									"    console.log(\"Theatre Owner created with ID: \" + jsonData.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// Generate random data for demo",
+									"pm.environment.set(\"random_pan\", \"ABCDE\" + Math.floor(Math.random() * 10000) + \"F\");",
+									"pm.environment.set(\"random_gst\", \"22AAAAA\" + Math.floor(Math.random() * 10000) + \"A1Z5\");",
+									"pm.environment.set(\"random_business_id\", \"BIZ\" + Math.floor(Math.random() * 100000));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fullName\": \"Rajesh Kumar\",\n    \"password\": \"ownerPassword123\",\n    \"contactNumber\": \"+919876543210\",\n    \"location\": {\n        \"addressLine1\": \"456 Business District\",\n        \"addressLine2\": \"Tower B, Floor 5\",\n        \"addressLine3\": \"Near Metro Station\",\n        \"country\": \"India\",\n        \"state\": \"Karnataka\",\n        \"city\": \"Bangalore\",\n        \"zipCode\": 560001,\n        \"lat\": 12,\n        \"log\": 77\n    },\n    \"panCard\": \"{{random_pan}}\",\n    \"businessRegistrationId\": \"{{random_business_id}}\",\n    \"gstNumber\": \"{{random_gst}}\",\n    \"userType\": \"THEATER_OWNER\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/users/user/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"user",
+								"register"
+							]
+						},
+						"description": "Register a new theatre owner in the BMS system"
+					},
+					"response": []
+				}
+			],
+			"description": "User registration and management endpoints"
+		},
+		{
+			"name": "Theatre Management",
+			"item": [
+				{
+					"name": "Create Theatre",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set(\"theatre_id\", jsonData.id);",
+									"    pm.environment.set(\"theatre_location_id\", jsonData.location.id);",
+									"    console.log(\"Theatre created with ID: \" + jsonData.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"theaterName\": \"PVR Phoenix Mall\",\n    \"location\": {\n        \"addressLine1\": \"Phoenix Marketcity Mall\",\n        \"addressLine2\": \"LBS Marg, Kurla West\",\n        \"addressLine3\": \"Near Kurla Station\",\n        \"country\": \"India\",\n        \"state\": \"Maharashtra\",\n        \"city\": \"Mumbai\",\n        \"zipCode\": 400070,\n        \"lat\": 19,\n        \"log\": 72\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/theatre/create?sysId={{theatre_owner_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"theatre",
+								"create"
+							],
+							"query": [
+								{
+									"key": "sysId",
+									"value": "{{theatre_owner_id}}",
+									"description": "UUID of the theatre owner creating this theatre"
+								}
+							]
+						},
+						"description": "Create a new theatre. Requires a valid theatre owner UUID as sysId query parameter."
+					},
+					"response": []
+				}
+			],
+			"description": "Theatre creation and management endpoints"
+		},
+		{
+			"name": "Theatre Query",
+			"item": [
+				{
+					"name": "Get Theatres by City",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    console.log(\"Found \" + jsonData.length + \" theatres\");",
+									"    if (jsonData.length > 0) {",
+									"        console.log(\"First theatre: \" + jsonData[0].theaterName);",
+									"        pm.environment.set(\"theatre_id\", jsonData[0].sysId);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/theatre/city/Mumbai",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"theatre",
+								"city",
+								"Mumbai"
+							]
+						},
+						"description": "Get all theatres in a specific city. Replace 'Mumbai' with any city name."
+					},
+					"response": []
+				}
+			],
+			"description": "Theatre search and query endpoints"
+		},
+		{
+			"name": "Hall Management",
+			"item": [
+				{
+					"name": "Register Hall",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set(\"hall_id\", jsonData.id);",
+									"    console.log(\"Hall created with ID: \" + jsonData.id);",
+									"    console.log(\"Hall Name: \" + jsonData.hallName);",
+									"    console.log(\"Seat Count: \" + jsonData.seatCount);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"hallName\": \"Audi 1\",\n    \"seatCount\": 150,\n    \"rowMappingList\": [\n        {\n            \"seatType\": \"REGULAR\",\n            \"rowRange\": \"A-F\",\n            \"seatCount\": \"60\",\n            \"basePrice\": 150.0,\n            \"basePriceCurrency\": \"INR\"\n        },\n        {\n            \"seatType\": \"PREMIUM\",\n            \"rowRange\": \"G-J\",\n            \"seatCount\": \"50\",\n            \"basePrice\": 250.0,\n            \"basePriceCurrency\": \"INR\"\n        },\n        {\n            \"seatType\": \"RECLINER\",\n            \"rowRange\": \"K-L\",\n            \"seatCount\": \"40\",\n            \"basePrice\": 400.0,\n            \"basePriceCurrency\": \"INR\"\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/hall/register?theaterOwnerId={{theatre_owner_id}}&theaterId={{theatre_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"hall",
+								"register"
+							],
+							"query": [
+								{
+									"key": "theaterOwnerId",
+									"value": "{{theatre_owner_id}}",
+									"description": "UUID of the theatre owner"
+								},
+								{
+									"key": "theaterId",
+									"value": "{{theatre_id}}",
+									"description": "UUID of the theatre where hall will be created"
+								}
+							]
+						},
+						"description": "Register a new hall in a theatre. Requires both theatre owner ID and theatre ID as query parameters. Includes row mappings with seat types and pricing."
+					},
+					"response": []
+				}
+			],
+			"description": "Hall registration and management endpoints"
+		},
+		{
+			"name": "Show Management",
+			"item": [
+				{
+					"name": "Create Show",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set(\"show_id\", jsonData.id);",
+									"    console.log(\"Show created with ID: \" + jsonData.id);",
+									"    console.log(\"Show Name: \" + jsonData.showName);",
+									"    console.log(\"Start Time: \" + jsonData.showStartTime);",
+									"    console.log(\"End Time: \" + jsonData.showEndTime);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"showName\": \"Avengers: Endgame\",\n    \"shortDescription\": \"The epic conclusion to the Infinity Saga\",\n    \"artists\": \"Robert Downey Jr., Chris Evans, Scarlett Johansson\",\n    \"showStartTime\": \"2026-03-25T18:00:00\",\n    \"showEndTime\": \"2026-03-25T21:00:00\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/show/create?theaterOwner={{theatre_owner_id}}&hallId={{hall_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"show",
+								"create"
+							],
+							"query": [
+								{
+									"key": "theaterOwner",
+									"value": "{{theatre_owner_id}}",
+									"description": "UUID of the theatre owner"
+								},
+								{
+									"key": "hallId",
+									"value": "{{hall_id}}",
+									"description": "UUID of the hall where show will be scheduled"
+								}
+							]
+						},
+						"description": "Create a new show in a hall. Requires both theatre owner ID and hall ID as query parameters. Includes show timing and details."
+					},
+					"response": []
+				}
+			],
+			"description": "Show creation and management endpoints"
+		},
+		{
+			"name": "Demo Data Creation",
+			"item": [
+				{
+					"name": "Create Multiple Customers",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// This script will be run multiple times to create multiple customers",
+									"const customerNames = [",
+									"    \"Amit Sharma\",",
+									"    \"Priya Patel\",",
+									"    \"Rahul Verma\",",
+									"    \"Sneha Reddy\",",
+									"    \"Vikram Singh\"",
+									"];",
+									"",
+									"const cities = [",
+									"    {city: \"Mumbai\", state: \"Maharashtra\", zip: 400001, lat: 19, log: 72},",
+									"    {city: \"Delhi\", state: \"Delhi\", zip: 110001, lat: 28, log: 77},",
+									"    {city: \"Bangalore\", state: \"Karnataka\", zip: 560001, lat: 12, log: 77},",
+									"    {city: \"Hyderabad\", state: \"Telangana\", zip: 500001, lat: 17, log: 78},",
+									"    {city: \"Chennai\", state: \"Tamil Nadu\", zip: 600001, lat: 13, log: 80}",
+									"];",
+									"",
+									"const iteration = pm.environment.get(\"customer_iteration\") || 0;",
+									"const index = iteration % customerNames.length;",
+									"",
+									"pm.environment.set(\"demo_customer_name\", customerNames[index]);",
+									"pm.environment.set(\"demo_city\", cities[index].city);",
+									"pm.environment.set(\"demo_state\", cities[index].state);",
+									"pm.environment.set(\"demo_zip\", cities[index].zip);",
+									"pm.environment.set(\"demo_lat\", cities[index].lat);",
+									"pm.environment.set(\"demo_log\", cities[index].log);",
+									"pm.environment.set(\"demo_phone\", \"+91\" + Math.floor(Math.random() * 9000000000 + 1000000000));",
+									"pm.environment.set(\"customer_iteration\", parseInt(iteration) + 1);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fullName\": \"{{demo_customer_name}}\",\n    \"password\": \"password123\",\n    \"contactNumber\": \"{{demo_phone}}\",\n    \"location\": {\n        \"addressLine1\": \"Demo Address Line 1\",\n        \"addressLine2\": \"Demo Address Line 2\",\n        \"addressLine3\": \"Near Landmark\",\n        \"country\": \"India\",\n        \"state\": \"{{demo_state}}\",\n        \"city\": \"{{demo_city}}\",\n        \"zipCode\": {{demo_zip}},\n        \"lat\": {{demo_lat}},\n        \"log\": {{demo_log}}\n    },\n    \"userType\": \"CUSTOMER\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/users/user/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"user",
+								"register"
+							]
+						},
+						"description": "Create multiple demo customers - Run this request multiple times using Collection Runner"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Multiple Theatre Owners",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// This script will be run multiple times to create multiple theatre owners",
+									"const ownerNames = [",
+									"    \"PVR Cinemas Owner\",",
+									"    \"INOX Theatres Owner\",",
+									"    \"Cinepolis Owner\",",
+									"    \"Carnival Cinemas Owner\",",
+									"    \"Miraj Cinemas Owner\"",
+									"];",
+									"",
+									"const cities = [",
+									"    {city: \"Mumbai\", state: \"Maharashtra\", zip: 400001, lat: 19, log: 72},",
+									"    {city: \"Delhi\", state: \"Delhi\", zip: 110001, lat: 28, log: 77},",
+									"    {city: \"Bangalore\", state: \"Karnataka\", zip: 560001, lat: 12, log: 77},",
+									"    {city: \"Pune\", state: \"Maharashtra\", zip: 411001, lat: 18, log: 73},",
+									"    {city: \"Kolkata\", state: \"West Bengal\", zip: 700001, lat: 22, log: 88}",
+									"];",
+									"",
+									"const iteration = pm.environment.get(\"owner_iteration\") || 0;",
+									"const index = iteration % ownerNames.length;",
+									"",
+									"pm.environment.set(\"demo_owner_name\", ownerNames[index]);",
+									"pm.environment.set(\"demo_owner_city\", cities[index].city);",
+									"pm.environment.set(\"demo_owner_state\", cities[index].state);",
+									"pm.environment.set(\"demo_owner_zip\", cities[index].zip);",
+									"pm.environment.set(\"demo_owner_lat\", cities[index].lat);",
+									"pm.environment.set(\"demo_owner_log\", cities[index].log);",
+									"pm.environment.set(\"demo_owner_phone\", \"+91\" + Math.floor(Math.random() * 9000000000 + 1000000000));",
+									"pm.environment.set(\"demo_owner_pan\", \"ABCDE\" + Math.floor(Math.random() * 10000) + \"F\");",
+									"pm.environment.set(\"demo_owner_gst\", \"22AAAAA\" + Math.floor(Math.random() * 10000) + \"A1Z5\");",
+									"pm.environment.set(\"demo_owner_business_id\", \"BIZ\" + Math.floor(Math.random() * 100000));",
+									"pm.environment.set(\"owner_iteration\", parseInt(iteration) + 1);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fullName\": \"{{demo_owner_name}}\",\n    \"password\": \"ownerpass123\",\n    \"contactNumber\": \"{{demo_owner_phone}}\",\n    \"location\": {\n        \"addressLine1\": \"Business Complex\",\n        \"addressLine2\": \"Corporate Tower\",\n        \"addressLine3\": \"Main Business District\",\n        \"country\": \"India\",\n        \"state\": \"{{demo_owner_state}}\",\n        \"city\": \"{{demo_owner_city}}\",\n        \"zipCode\": {{demo_owner_zip}},\n        \"lat\": {{demo_owner_lat}},\n        \"log\": {{demo_owner_log}}\n    },\n    \"panCard\": \"{{demo_owner_pan}}\",\n    \"businessRegistrationId\": \"{{demo_owner_business_id}}\",\n    \"gstNumber\": \"{{demo_owner_gst}}\",\n    \"userType\": \"THEATER_OWNER\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/users/user/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"user",
+								"register"
+							]
+						},
+						"description": "Create multiple demo theatre owners - Run this request multiple times using Collection Runner"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Multiple Theatres",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// This script will create multiple theatres for the theatre owner",
+									"const theatreNames = [",
+									"    {name: \"PVR Phoenix Mall\", area: \"Kurla West\"},",
+									"    {name: \"INOX R-City Mall\", area: \"Ghatkopar\"},",
+									"    {name: \"Cinepolis Andheri\", area: \"Andheri West\"},",
+									"    {name: \"PVR Lower Parel\", area: \"Lower Parel\"},",
+									"    {name: \"INOX Nariman Point\", area: \"Nariman Point\"}",
+									"];",
+									"",
+									"const cities = [",
+									"    {city: \"Mumbai\", state: \"Maharashtra\", zip: 400070, lat: 19, log: 72},",
+									"    {city: \"Mumbai\", state: \"Maharashtra\", zip: 400086, lat: 19, log: 72},",
+									"    {city: \"Mumbai\", state: \"Maharashtra\", zip: 400053, lat: 19, log: 72},",
+									"    {city: \"Mumbai\", state: \"Maharashtra\", zip: 400013, lat: 19, log: 72},",
+									"    {city: \"Mumbai\", state: \"Maharashtra\", zip: 400021, lat: 19, log: 72}",
+									"];",
+									"",
+									"const iteration = pm.environment.get(\"theatre_iteration\") || 0;",
+									"const index = iteration % theatreNames.length;",
+									"",
+									"pm.environment.set(\"demo_theatre_name\", theatreNames[index].name);",
+									"pm.environment.set(\"demo_theatre_area\", theatreNames[index].area);",
+									"pm.environment.set(\"demo_theatre_city\", cities[index].city);",
+									"pm.environment.set(\"demo_theatre_state\", cities[index].state);",
+									"pm.environment.set(\"demo_theatre_zip\", cities[index].zip);",
+									"pm.environment.set(\"demo_theatre_lat\", cities[index].lat);",
+									"pm.environment.set(\"demo_theatre_log\", cities[index].log);",
+									"pm.environment.set(\"theatre_iteration\", parseInt(iteration) + 1);",
+									"",
+									"// Ensure we have a theatre owner ID",
+									"if (!pm.environment.get(\"theatre_owner_id\")) {",
+									"    console.error(\"ERROR: theatre_owner_id not found. Please create a theatre owner first!\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    console.log(\"Theatre created: \" + jsonData.theaterName + \" (ID: \" + jsonData.id + \")\");",
+									"} else {",
+									"    console.error(\"Failed to create theatre: \" + pm.response.text());",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"theaterName\": \"{{demo_theatre_name}}\",\n    \"location\": {\n        \"addressLine1\": \"{{demo_theatre_area}}\",\n        \"addressLine2\": \"Main Shopping Complex\",\n        \"addressLine3\": \"Near Metro Station\",\n        \"country\": \"India\",\n        \"state\": \"{{demo_theatre_state}}\",\n        \"city\": \"{{demo_theatre_city}}\",\n        \"zipCode\": {{demo_theatre_zip}},\n        \"lat\": {{demo_theatre_lat}},\n        \"log\": {{demo_theatre_log}}\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/theatre/create?sysId={{theatre_owner_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"theatre",
+								"create"
+							],
+							"query": [
+								{
+									"key": "sysId",
+									"value": "{{theatre_owner_id}}",
+									"description": "UUID of the theatre owner"
+								}
+							]
+						},
+						"description": "Create multiple demo theatres - Run this request multiple times using Collection Runner. NOTE: You must create a theatre owner first and ensure theatre_owner_id is set in environment."
+					},
+					"response": []
+				},
+				{
+					"name": "Create Multiple Halls",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// This script will create multiple halls for a theatre",
+									"const hallConfigs = [",
+									"    {",
+									"        name: \"Audi 1\",",
+									"        seatCount: 150,",
+									"        rows: [",
+									"            {type: \"REGULAR\", range: \"A-F\", count: \"60\", price: 150},",
+									"            {type: \"PREMIUM\", range: \"G-J\", count: \"50\", price: 250},",
+									"            {type: \"RECLINER\", range: \"K-L\", count: \"40\", price: 400}",
+									"        ]",
+									"    },",
+									"    {",
+									"        name: \"Audi 2\",",
+									"        seatCount: 200,",
+									"        rows: [",
+									"            {type: \"REGULAR\", range: \"A-H\", count: \"100\", price: 150},",
+									"            {type: \"PREMIUM\", range: \"I-M\", count: \"70\", price: 250},",
+									"            {type: \"VIP\", range: \"N-O\", count: \"30\", price: 350}",
+									"        ]",
+									"    },",
+									"    {",
+									"        name: \"Audi 3\",",
+									"        seatCount: 120,",
+									"        rows: [",
+									"            {type: \"REGULAR\", range: \"A-E\", count: \"70\", price: 150},",
+									"            {type: \"RECLINER\", range: \"F-H\", count: \"50\", price: 450}",
+									"        ]",
+									"    },",
+									"    {",
+									"        name: \"IMAX Screen\",",
+									"        seatCount: 300,",
+									"        rows: [",
+									"            {type: \"REGULAR\", range: \"A-J\", count: \"150\", price: 200},",
+									"            {type: \"PREMIUM\", range: \"K-P\", count: \"100\", price: 350},",
+									"            {type: \"RECLINER\", range: \"Q-T\", count: \"50\", price: 500}",
+									"        ]",
+									"    },",
+									"    {",
+									"        name: \"Gold Class\",",
+									"        seatCount: 50,",
+									"        rows: [",
+									"            {type: \"RECLINER\", range: \"A-E\", count: \"50\", price: 600}",
+									"        ]",
+									"    }",
+									"];",
+									"",
+									"const iteration = pm.environment.get(\"hall_iteration\") || 0;",
+									"const index = iteration % hallConfigs.length;",
+									"const config = hallConfigs[index];",
+									"",
+									"pm.environment.set(\"demo_hall_name\", config.name);",
+									"pm.environment.set(\"demo_hall_seat_count\", config.seatCount);",
+									"pm.environment.set(\"demo_hall_rows\", JSON.stringify(config.rows));",
+									"pm.environment.set(\"hall_iteration\", parseInt(iteration) + 1);",
+									"",
+									"// Ensure we have required IDs",
+									"if (!pm.environment.get(\"theatre_owner_id\")) {",
+									"    console.error(\"ERROR: theatre_owner_id not found. Please create a theatre owner first!\");",
+									"}",
+									"if (!pm.environment.get(\"theatre_id\")) {",
+									"    console.error(\"ERROR: theatre_id not found. Please create a theatre first!\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    console.log(\"Hall created: \" + jsonData.hallName + \" (ID: \" + jsonData.id + \")\");",
+									"    console.log(\"Total Seats: \" + jsonData.seatCount);",
+									"} else {",
+									"    console.error(\"Failed to create hall: \" + pm.response.text());",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"hallName\": \"{{demo_hall_name}}\",\n    \"seatCount\": {{demo_hall_seat_count}},\n    \"rowMappingList\": {{demo_hall_rows}}\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/hall/register?theaterOwnerId={{theatre_owner_id}}&theaterId={{theatre_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"hall",
+								"register"
+							],
+							"query": [
+								{
+									"key": "theaterOwnerId",
+									"value": "{{theatre_owner_id}}",
+									"description": "UUID of the theatre owner"
+								},
+								{
+									"key": "theaterId",
+									"value": "{{theatre_id}}",
+									"description": "UUID of the theatre"
+								}
+							]
+						},
+						"description": "Create multiple demo halls - Run this request multiple times using Collection Runner. NOTE: You must create a theatre owner and theatre first."
+					},
+					"response": []
+				},
+				{
+					"name": "Create Multiple Shows",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// This script will create multiple shows for a hall",
+									"const showConfigs = [",
+									"    {",
+									"        name: \"Avengers: Endgame\",",
+									"        description: \"The epic conclusion to the Infinity Saga\",",
+									"        artists: \"Robert Downey Jr., Chris Evans, Scarlett Johansson\",",
+									"        startHour: 10,",
+									"        duration: 3",
+									"    },",
+									"    {",
+									"        name: \"Inception\",",
+									"        description: \"A mind-bending thriller about dreams within dreams\",",
+									"        artists: \"Leonardo DiCaprio, Tom Hardy, Ellen Page\",",
+									"        startHour: 14,",
+									"        duration: 2.5",
+									"    },",
+									"    {",
+									"        name: \"The Dark Knight\",",
+									"        description: \"Batman faces his greatest challenge yet\",",
+									"        artists: \"Christian Bale, Heath Ledger, Aaron Eckhart\",",
+									"        startHour: 18,",
+									"        duration: 2.5",
+									"    },",
+									"    {",
+									"        name: \"Interstellar\",",
+									"        description: \"A journey through space and time\",",
+									"        artists: \"Matthew McConaughey, Anne Hathaway, Jessica Chastain\",",
+									"        startHour: 21,",
+									"        duration: 3",
+									"    },",
+									"    {",
+									"        name: \"Dune: Part Two\",",
+									"        description: \"The saga continues on the desert planet\",",
+									"        artists: \"Timothée Chalamet, Zendaya, Rebecca Ferguson\",",
+									"        startHour: 15,",
+									"        duration: 2.75",
+									"    }",
+									"];",
+									"",
+									"const iteration = pm.environment.get(\"show_iteration\") || 0;",
+									"const index = iteration % showConfigs.length;",
+									"const config = showConfigs[index];",
+									"",
+									"// Calculate show times (using tomorrow's date)",
+									"const tomorrow = new Date();",
+									"tomorrow.setDate(tomorrow.getDate() + 1);",
+									"tomorrow.setHours(config.startHour, 0, 0, 0);",
+									"",
+									"const endTime = new Date(tomorrow);",
+									"endTime.setHours(endTime.getHours() + Math.floor(config.duration));",
+									"endTime.setMinutes(endTime.getMinutes() + ((config.duration % 1) * 60));",
+									"",
+									"// Format to ISO string without milliseconds",
+									"const formatDateTime = (date) => {",
+									"    return date.toISOString().slice(0, 19);",
+									"};",
+									"",
+									"pm.environment.set(\"demo_show_name\", config.name);",
+									"pm.environment.set(\"demo_show_description\", config.description);",
+									"pm.environment.set(\"demo_show_artists\", config.artists);",
+									"pm.environment.set(\"demo_show_start_time\", formatDateTime(tomorrow));",
+									"pm.environment.set(\"demo_show_end_time\", formatDateTime(endTime));",
+									"pm.environment.set(\"show_iteration\", parseInt(iteration) + 1);",
+									"",
+									"// Ensure we have required IDs",
+									"if (!pm.environment.get(\"theatre_owner_id\")) {",
+									"    console.error(\"ERROR: theatre_owner_id not found. Please create a theatre owner first!\");",
+									"}",
+									"if (!pm.environment.get(\"hall_id\")) {",
+									"    console.error(\"ERROR: hall_id not found. Please create a hall first!\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    console.log(\"Show created: \" + jsonData.showName + \" (ID: \" + jsonData.id + \")\");",
+									"    console.log(\"Start: \" + jsonData.showStartTime + \" | End: \" + jsonData.showEndTime);",
+									"} else {",
+									"    console.error(\"Failed to create show: \" + pm.response.text());",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"showName\": \"{{demo_show_name}}\",\n    \"shortDescription\": \"{{demo_show_description}}\",\n    \"artists\": \"{{demo_show_artists}}\",\n    \"showStartTime\": \"{{demo_show_start_time}}\",\n    \"showEndTime\": \"{{demo_show_end_time}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/show/create?theaterOwner={{theatre_owner_id}}&hallId={{hall_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"show",
+								"create"
+							],
+							"query": [
+								{
+									"key": "theaterOwner",
+									"value": "{{theatre_owner_id}}",
+									"description": "UUID of the theatre owner"
+								},
+								{
+									"key": "hallId",
+									"value": "{{hall_id}}",
+									"description": "UUID of the hall"
+								}
+							]
+						},
+						"description": "Create multiple demo shows - Run this request multiple times using Collection Runner. NOTE: You must create a theatre owner and hall first."
+					},
+					"response": []
+				}
+			],
+			"description": "Automated scripts to create demo data for testing"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
